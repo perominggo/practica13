@@ -1,343 +1,139 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Práctica 13 · Laboratorio de Prompts — Grupo 4</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practica 13 - El laboratorio de prompts (Grupo 4)</title>
   <style>
-    :root {
-      --bg: #f7f7fb;
-      --surface: #ffffff;
-      --surface-alt: #f1f5f9;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --accent: #4f46e5;
-      --accent-soft: #eef2ff;
-      --ok: #15803d;
-      --ok-soft: #dcfce7;
-      --warn: #b45309;
-      --warn-soft: #fef3c7;
-      --bad: #b91c1c;
-      --bad-soft: #fee2e2;
-      --radius: 12px;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
-    }
-
-    * { box-sizing: border-box; }
-
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    header {
-      background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 100%);
-      color: #ffffff;
-      padding: 2.5rem 1.25rem 2rem;
-    }
-
-    .container {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 0 1.25rem;
-    }
-
-    .breadcrumb {
-      font-size: 0.9rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .breadcrumb a {
-      color: #bfdbfe;
-      text-decoration: none;
-    }
-
-    .breadcrumb a:hover { text-decoration: underline; }
-
-    h1 {
-      margin: 0 0 0.5rem;
-      font-size: clamp(1.7rem, 3vw, 2.3rem);
-      line-height: 1.2;
-    }
-
-    .subtitle {
-      margin: 0 0 1.25rem;
-      color: #dbeafe;
-      font-size: 1.05rem;
-    }
-
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.75rem;
-      margin-top: 1rem;
-    }
-
-    .meta-box {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 10px;
-      padding: 0.75rem 1rem;
-      font-size: 0.92rem;
-    }
-
-    .meta-box strong {
-      display: block;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: #bfdbfe;
-      margin-bottom: 0.15rem;
-    }
-
-    nav.toc {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-
-    nav.toc .container {
-      display: flex;
-      gap: 0.5rem;
-      overflow-x: auto;
-      padding: 0.7rem 1.25rem;
-    }
-
-    nav.toc a {
-      white-space: nowrap;
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 0.9rem;
-      font-weight: 500;
-      padding: 0.35rem 0.75rem;
-      border-radius: 999px;
-      transition: background 0.15s, color 0.15s;
-    }
-
-    nav.toc a:hover {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    main {
-      padding: 2rem 0 4rem;
-    }
-
-    section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.75rem;
-      margin-bottom: 1.75rem;
-      box-shadow: var(--shadow);
-      scroll-margin-top: 4.5rem;
-    }
-
-    h2 {
-      margin: 0 0 1rem;
-      font-size: 1.4rem;
-      color: var(--text);
-      border-bottom: 2px solid var(--surface-alt);
-      padding-bottom: 0.5rem;
-    }
-
-    h3 {
-      margin: 1.5rem 0 0.6rem;
-      font-size: 1.12rem;
-      color: #1e293b;
-    }
-
-    p { margin: 0 0 0.9rem; }
-
-    .prompt-card {
-      background: var(--accent-soft);
-      border: 1px solid #bfdbfe;
-      border-left: 4px solid var(--accent);
-      border-radius: 8px;
-      padding: 1rem 1.15rem;
-      margin: 0.75rem 0 1.25rem;
-      white-space: pre-wrap;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.88rem;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 15px;
       line-height: 1.55;
-      color: #0f172a;
-      overflow-x: auto;
+      color: #222;
+      background-color: #fff;
+      max-width: 820px;
+      margin: 28px auto;
+      padding: 0 16px 40px;
     }
-
-    details {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin: 1rem 0;
-      background: var(--surface);
-      overflow: hidden;
+    h1 {
+      font-size: 24px;
+      margin-bottom: 6px;
     }
-
-    summary {
-      cursor: pointer;
-      padding: 0.9rem 1.15rem;
-      background: var(--surface-alt);
-      font-weight: 600;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      list-style: none;
+    h2 {
+      font-size: 19px;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #ccc;
     }
-
-    summary::-webkit-details-marker { display: none; }
-
-    summary::after {
-      content: "Mostrar / Ocultar";
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--accent);
+    h3 {
+      font-size: 16px;
+      margin-top: 20px;
+      margin-bottom: 6px;
     }
-
-    .response-body {
-      padding: 1.15rem 1.25rem;
+    p {
+      margin: 0 0 12px;
     }
-
-    .table-wrap {
-      overflow-x: auto;
-      margin: 1rem 0;
+    .datos {
+      color: #444;
+      font-size: 14px;
+      margin-bottom: 18px;
     }
-
+    .indice {
+      background: #f7f7f7;
+      border: 1px solid #ddd;
+      padding: 10px 16px;
+      margin-bottom: 24px;
+    }
+    .indice ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+    pre {
+      background: #f5f5f5;
+      border: 1px solid #dcdcdc;
+      padding: 12px;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 13px;
+      line-height: 1.45;
+    }
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.9rem;
+      margin: 12px 0 18px;
+      font-size: 14px;
     }
-
     th, td {
-      border: 1px solid var(--border);
-      padding: 0.65rem 0.75rem;
+      border: 1px solid #ccc;
+      padding: 7px 9px;
       text-align: left;
       vertical-align: top;
     }
-
     th {
-      background: var(--surface-alt);
-      font-weight: 600;
-      color: #1e293b;
+      background: #efefef;
     }
-
-    .num { text-align: center; font-weight: 600; }
-
-    .badge {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.2rem 0.55rem;
-      border-radius: 999px;
-      vertical-align: middle;
-    }
-
-    .badge-ok { background: var(--ok-soft); color: var(--ok); }
-    .badge-warn { background: var(--warn-soft); color: var(--warn); }
-    .badge-bad { background: var(--bad-soft); color: var(--bad); }
-
-    .verify-card {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem 1.15rem;
-      margin-bottom: 1rem;
-      background: #fcfdff;
-    }
-
-    .timer-box {
-      background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
-      border: 1px solid #a7f3d0;
-      border-left: 5px solid var(--ok);
-      border-radius: 10px;
-      padding: 1.25rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1.25rem;
-    }
-
-    .timer-big {
-      font-size: 2.3rem;
-      font-weight: 800;
-      color: var(--ok);
-      line-height: 1;
-      min-width: 110px;
-    }
-
-    .conclusion-box {
-      background: var(--surface-alt);
-      border-left: 4px solid var(--accent);
-      border-radius: 8px;
-      padding: 1.25rem 1.4rem;
-      font-size: 1.02rem;
-    }
-
-    ul { padding-left: 1.25rem; margin: 0.5rem 0 1rem; }
-    li { margin-bottom: 0.35rem; }
-
-    a { color: var(--accent); }
-
-    footer {
+    .centrado {
       text-align: center;
-      color: var(--muted);
-      font-size: 0.88rem;
-      padding: 1.5rem 1rem 3rem;
+    }
+    details {
+      border: 1px solid #ccc;
+      margin: 10px 0;
+      padding: 8px 12px;
+      background: #fafafa;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+    }
+    ul {
+      margin: 0 0 12px;
+      padding-left: 22px;
+    }
+    li {
+      margin-bottom: 5px;
+    }
+    a {
+      color: #0b57d0;
+    }
+    footer {
+      margin-top: 36px;
+      padding-top: 12px;
+      border-top: 1px solid #ccc;
+      font-size: 13px;
+      color: #555;
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container">
-      <h1>Práctica 13 · Laboratorio de Prompts</h1>
-      <p class="subtitle">Módulo 13 · Evaluación comparativa de prompts en ChatGPT y Gemini (Grupo 4)</p>
-      <div class="meta-grid">
-        <div class="meta-box">
-          <strong>Grupo y equipo</strong>
-          Grupo 4 · Mac mini Apple M4 (16 GB)
-        </div>
-        <div class="meta-box">
-          <strong>Centro</strong>
-          IES Calderón de la Barca (2.º ASIR)
-        </div>
-        <div class="meta-box">
-          <strong>Escenario</strong>
-          Guion de un vídeo de 60 s para promocionar las jornadas de puertas abiertas de FP
-        </div>
-        <div class="meta-box">
-          <strong>Restricción obligatoria</strong>
-          Grabable por dos alumnos con un móvil y sin música con derechos de autor
-        </div>
-      </div>
-    </div>
-  </header>
 
-  <nav class="toc" aria-label="Secciones de la práctica">
-    <div class="container">
-      <a href="#prompts">1. Los 4 prompts</a>
-      <a href="#respuestas">2. Las 4 respuestas</a>
-      <a href="#rubrica">3. Rúbrica</a>
-      <a href="#verificacion">4. Verificación</a>
-      <a href="#cronometro">5. Cronómetro (Grupo 4)</a>
-      <a href="#conclusion">6. Conclusión</a>
-      <a href="#uso-ia">7. Uso de IA</a>
-    </div>
-  </nav>
+  <h1>Práctica 13. El laboratorio de prompts</h1>
+  <p class="datos">
+    Módulo 13: Aplicaciones e ingeniería de prompts<br>
+    Grupo 4 | 2.º ASIR | IES Calderón de la Barca | Equipo: Mac mini Apple M4 (16 GB)<br>
+    Escenario: guion de un vídeo de 60 segundos para las jornadas de puertas abiertas de FP, grabado por dos alumnos con un móvil y sin música con derechos de autor.
+  </p>
 
-  <main class="container">
-    <!-- 1. LOS 4 PROMPTS -->
-    <section id="prompts">
-      <h2>1. Los cuatro prompts utilizados</h2>
+  <div class="indice">
+    Índice de apartados:
+    <ul>
+      <li><a href="#ap1">1. Los cuatro prompts</a></li>
+      <li><a href="#ap2">2. Las cuatro respuestas obtenidas</a></li>
+      <li><a href="#ap3">3. Rúbrica y tabla de puntuaciones</a></li>
+      <li><a href="#ap4">4. Verificación de datos y prueba del cronómetro</a></li>
+      <li><a href="#ap5">5. Conclusión</a></li>
+      <li><a href="#ap6">6. Uso de IA</a></li>
+    </ul>
+  </div>
 
-      <h3>1.1 Prompt débil (una línea)</h3>
-      <div class="prompt-card">Escribe un guion de un vídeo de 60 segundos para promocionar las jornadas de puertas abiertas de mi instituto.</div>
+  <h2 id="ap1">1. Los cuatro prompts</h2>
 
-      <h3>1.2 Prompt estructurado (R-T-F con datos reales y restricciones)</h3>
-      <div class="prompt-card">Rol: Actúa como guionista y creador de contenido educativo especializado en vídeos cortos para redes sociales de institutos públicos.
+  <h3>1.1. Prompt débil</h3>
+  <pre>Escribe un guion de un vídeo de 60 segundos para promocionar las jornadas de puertas abiertas de mi instituto.</pre>
+
+  <h3>1.2. Prompt estructurado (esquema Rol - Tarea - Formato con restricciones)</h3>
+  <pre>Rol: Actúa como guionista y creador de contenido educativo especializado en vídeos cortos para redes sociales de institutos públicos.
 
 Tarea: Escribe el guion de un vídeo promocional de exactamente 60 segundos para anunciar las Jornadas de Puertas Abiertas de Formación Profesional (Grado Medio y Grado Superior) del IES Calderón de la Barca, que se celebran del 15 al 28 de enero. El vídeo debe animar a futuros estudiantes de FP a conocer el centro y cerrar con la web oficial https://www.iescalderon.es/.
 
@@ -345,267 +141,210 @@ Formato: Presenta el guion en una tabla con 4 columnas: "Tiempo (segundos)", "Pl
 
 Restricciones:
 1. El vídeo debe poder grabarlo un equipo de solo dos alumnos con un teléfono móvil (sin drones, focos profesionales ni actores extra) y sin música con derechos de autor.
-2. El texto hablado total debe tener entre 120 y 145 palabras para que dure realmente 60 segundos a ritmo natural, y estar pensado en formato vertical (9:16) para Reels y TikTok.</div>
+2. El texto hablado total debe tener entre 120 y 145 palabras para que dure realmente 60 segundos a ritmo natural, y estar pensado en formato vertical (9:16) para Reels y TikTok.</pre>
 
-      <h3>1.3 Petición de meta-prompt</h3>
-      <div class="prompt-card">Quiero que me ayudes a crear el guion de un vídeo de 60 segundos para promocionar las jornadas de puertas abiertas de Formación Profesional (Grado Medio y Grado Superior) de mi instituto, el IES Calderón de la Barca, que puedan grabar dos alumnos con un móvil y sin música con derechos de autor. Antes de nada, hazme todas las preguntas que necesites (como máximo 8). Después, cuando te conteste, escribe tú el mejor prompt posible para conseguirlo.</div>
+  <h3>1.3. Petición de meta-prompt</h3>
+  <pre>Quiero que me ayudes a crear el guion de un vídeo de 60 segundos para promocionar las jornadas de puertas abiertas de Formación Profesional (Grado Medio y Grado Superior) de mi instituto, el IES Calderón de la Barca, que puedan grabar dos alumnos con un móvil y sin música con derechos de autor. Antes de nada, hazme todas las preguntas que necesites (como máximo 8). Después, cuando te conteste, escribe tú el mejor prompt posible para conseguirlo.</pre>
 
-      <h3>1.4 Prompt definitivo generado por el asistente (ejecutado en ChatGPT y Gemini)</h3>
-      <div class="prompt-card">Actúa como un guionista experto en contenido vertical para redes sociales educativas y comunicación juvenil.
+  <h3>1.4. Prompt generado por el asistente tras responder a sus preguntas</h3>
+  <pre>Actúa como un guionista experto en contenido vertical para redes sociales educativas y comunicación juvenil.
 
-Tu objetivo es escribir un guion completo, realista y listo para grabar de un vídeo promocional de **60 segundos exactos** para anunciar las **Jornadas de Puertas Abiertas de Formación Profesional** del **IES Calderón de la Barca**.
+Tu objetivo es escribir un guion completo, realista y listo para grabar de un vídeo promocional de 60 segundos exactos para anunciar las Jornadas de Puertas Abiertas de Formación Profesional del IES Calderón de la Barca.
 
-### Datos y requisitos obligatorios
-- **Centro:** IES Calderón de la Barca.
-- **Ciclos formativos a promocionar:**
-  - **SMR** (Grado Medio en Sistemas Microinformáticos y Redes).
-  - **ASIR** (Grado Superior en Administración de Sistemas Informáticos en Red).
-- **Horario de las jornadas:** De lunes a viernes, en horario de tarde, de **15:30 a 21:00**. (Incluye marcadores editables como `[FECHAS EXACTAS]`, `[DIRECCIÓN/LOCALIDAD]` y `[ENLACE EN BIO / WEB]` para los datos que falten).
-- **Público objetivo:** Jóvenes interesados en la informática y la tecnología.
-- **Tono y estilo:** Amable, cercano y directo. Natural al hablar, sin tecnicismos innecesarios ni expresiones forzadas o "demasiado publicitarias".
-- **Formato y difusión:** Vídeo vertical **9:16** pensado para varias redes sociales (Instagram Reels, TikTok, YouTube Shorts).
-- **Recursos de grabación:** Lo grabarán únicamente **dos alumnos (Alumno 1 y Alumno 2) con un solo teléfono móvil**, sin equipo profesional ni micrófono externo. Las escenas deben ser sencillas de ejecutar (planos cortos, cambios de escenario simples, sin efectos complejos).
-- **Localizaciones reales que deben aparecer:**
+Datos y requisitos obligatorios:
+- Centro: IES Calderón de la Barca.
+- Ciclos formativos a promocionar:
+  - SMR (Grado Medio en Sistemas Microinformáticos y Redes).
+  - ASIR (Grado Superior en Administración de Sistemas Informáticos en Red).
+- Horario de las jornadas: De lunes a viernes, en horario de tarde, de 15:30 a 21:00. (Incluye marcadores editables como [FECHAS EXACTAS], [DIRECCIÓN/LOCALIDAD] y [ENLACE EN BIO / WEB] para los datos que falten).
+- Público objetivo: Jóvenes interesados en la informática y la tecnología.
+- Tono y estilo: Amable, cercano y directo. Natural al hablar, sin tecnicismos innecesarios ni expresiones forzadas o "demasiado publicitarias".
+- Formato y difusión: Vídeo vertical 9:16 pensado para varias redes sociales (Instagram Reels, TikTok, YouTube Shorts).
+- Recursos de grabación: Lo grabarán únicamente dos alumnos (Alumno 1 y Alumno 2) con un solo teléfono móvil, sin equipo profesional ni micrófono externo. Las escenas deben ser sencillas de ejecutar (planos cortos, cambios de escenario simples, sin efectos complejos).
+- Localizaciones reales que deben aparecer:
   - Aulas con muchos ordenadores bien equipados.
   - Un aula especial con ordenadores muy potentes.
-- **Puntos fuertes que deben destacarse sí o sí:**
-  - **Prácticas aseguradas** en empresas.
-  - Posibilidad de hacer **Erasmus+** en el extranjero.
-- **Música y audio:** Música **libre de derechos** (sin copyright), en segundo plano suave para que se entienda perfectamente la voz grabada con móvil.
+- Puntos fuertes que deben destacarse sí o sí:
+  - Prácticas aseguradas en empresas.
+  - Posibilidad de hacer Erasmus+ en el extranjero.
+- Música y audio: Música libre de derechos (sin copyright), en segundo plano suave para que se entienda perfectamente la voz grabada con móvil.
 
-### Qué debes entregar
-1. **Guion técnico-literario en formato tabla** dividido por bloques de tiempo que sumen exactamente 60 segundos (calcula unas 130–150 palabras habladas en total para que el ritmo sea natural y no atropellado). La tabla debe incluir estas columnas:
-   - `Tiempo` (ej. 0:00–0:04)
-   - `Plano y acción` (encuadre y qué graban con el móvil)
-   - `Diálogo` (repartido de forma equilibrada y ágil entre Alumno 1 y Alumno 2)
-   - `Texto en pantalla` (rótulos breves y llamativos pensados para lectura rápida en móvil)
-   - `Audio / Música` (indicaciones de ritmo musical y volumen)
-2. **Estructura obligatoria del guion:**
-   - **0:00–0:04 (Gancho):** Frase directa que capte la atención de jóvenes a los que les gusta la informática.
-   - **Desarrollo:** Presentación rápida de SMR y ASIR mostrando las aulas de ordenadores y el aula de equipos muy potentes, destacando las prácticas aseguradas y el Erasmus+.
-   - **Cierre (CTA):** Invitación amable y clara a pasarse por el IES Calderón de la Barca de lunes a viernes de 15:30 a 21:00, con los marcadores editables para fecha y enlace.
-3. **Recomendaciones de música libre de derechos:** Indica 3 estilos musicales o palabras clave concretas para buscar pistas gratuitas sin copyright (por ejemplo, en Pixabay Music, Biblioteca de Audio de YouTube o biblioteca libre de CapCut).
-4. **5 consejos prácticos de rodaje con móvil** adaptados a dos alumnos (cómo conseguir buen audio sin micro externo, iluminación en aulas con pantallas, estabilidad, encuadre vertical respetando la zona de botones de las redes sociales y ritmo de montaje).
-5. **Copy corto para redes sociales** (texto de la publicación + 6–8 hashtags relevantes).</div>
-    </section>
+Qué debes entregar:
+1. Guion técnico-literario en formato tabla dividido por bloques de tiempo que sumen exactamente 60 segundos (calcula unas 130-150 palabras habladas en total para que el ritmo sea natural y no atropellado). Columnas: Tiempo, Plano y acción, Diálogo, Texto en pantalla, Audio / Música.
+2. Estructura obligatoria del guion: Gancho (0:00-0:04), Desarrollo (SMR, ASIR, aulas, equipos potentes, prácticas y Erasmus+) y Cierre (invitación de lunes a viernes de 15:30 a 21:00).
+3. Recomendaciones de música libre de derechos (3 estilos o palabras clave para Pixabay Music, Biblioteca de Audio de YouTube o CapCut).
+4. 5 consejos prácticos de rodaje con móvil adaptados a dos alumnos.
+5. Copy corto para redes sociales con 6-8 hashtags.</pre>
 
-    <!-- 2. LAS 4 RESPUESTAS -->
-    <section id="respuestas">
-      <h2>2. Las cuatro respuestas evaluadas</h2>
+  <h2 id="ap2">2. Las cuatro respuestas obtenidas</h2>
+  <p>Pulsa en cada bloque para desplegar la respuesta completa de cada prueba:</p>
 
-      <details open>
-        <summary>Respuesta 1 · Prompt débil (ChatGPT)</summary>
-        <div class="response-body">
-          <p><strong>Tono:</strong> Cercano, optimista y actual. · <strong>Música:</strong> Base instrumental alegre y moderna, con ritmo constante (sube ligeramente en las transiciones y baja cuando hay voz).</p>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Tiempo</th><th>Imagen / Planos</th><th>Audio / Voz en off</th><th>Texto en pantalla</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>0:00 – 0:08</td><td>Plano de un/a estudiante mirando a cámara en la entrada del centro. Cortes rápidos (1 s) de aulas, patio y risas.</td><td><strong>Estudiante (a cámara):</strong> «¿Buscas un lugar donde aprender sea solo el principio? El próximo curso puede empezar aquí.»</td><td><em>¿Listo para tu próxima etapa?</em></td></tr>
-                <tr><td>0:08 – 0:22</td><td>Planos en movimiento: experimento en el laboratorio, clase de tecnología/robótica, debate en el aula, taller artístico. Docentes ayudando de cerca.</td><td><strong>Voz en off:</strong> «En el <strong>[Nombre del Instituto]</strong> creemos en una educación activa, cercana y preparada para el futuro. Aquí no solo estudias: investigas, creas, trabajas en equipo y descubres hasta dónde puedes llegar.»</td><td><em>Aprender haciendo · Acompañamiento cercano</em></td></tr>
-                <tr><td>0:22 – 0:35</td><td>Biblioteca, pistas deportivas, aula de idiomas y alumnos conversando en el patio con luz natural.</td><td><strong>Voz en off:</strong> «Contamos con <strong>[ESO / Bachillerato / FP / sección bilingüe]</strong>, instalaciones renovadas y, sobre todo, un equipo docente que te acompaña en cada paso.»</td><td><em>[Tu oferta educativa] · [Punto fuerte del centro]</em></td></tr>
-                <tr><td>0:35 – 0:46</td><td>Tres cortes breves y naturales a cámara (alumnos y profesorado en distintos espacios del centro).</td><td><strong>Alumno 1:</strong> «Lo mejor es el ambiente.»<br><strong>Alumna 2:</strong> «Aquí siempre te escuchan y te ayudan a mejorar.»<br><strong>Profesor/a:</strong> «Queremos que cada estudiante encuentre su propio camino.»</td><td><em>Una comunidad que impulsa tu futuro</em></td></tr>
-                <tr><td>0:46 – 0:55</td><td>Plano abierto del edificio o patio con alumnos saludando. Transición suave a pantalla gráfica.</td><td><strong>Voz en off:</strong> «No dejes que te lo cuenten: ven a conocernos en nuestras Jornadas de Puertas Abiertas. Recorre el centro, resuelve tus dudas y siente cómo es formar parte de <strong>[Nombre del Instituto]</strong>.»</td><td><em>Jornadas de Puertas Abiertas · [Día y hora]</em></td></tr>
-                <tr><td>0:55 – 1:00</td><td>Cierre gráfico limpio con el logotipo del instituto, dirección, web y código QR.</td><td><strong>Voz en off:</strong> «Te esperamos el <strong>[fecha]</strong>. ¡Reserva tu plaza!»</td><td><em>[Logo] · [Fecha y hora] · [Web / Teléfono]</em></td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p><strong>Consejos rápidos de rodaje:</strong> Subtítulos en todo el vídeo; formato vertical 9:16 para Instagram/TikTok o 16:9 para YouTube/web; evitar planos de más de 2–3 segundos.</p>
-        </div>
-      </details>
+  <details>
+    <summary>Respuesta 1: Prompt débil en ChatGPT</summary>
+    <p>Propone un vídeo de 60 segundos con música instrumental genérica (sin indicar bancos libres de derechos) y deja huecos entre corchetes porque desconoce los datos del instituto:</p>
+    <table>
+      <thead>
+        <tr><th>Tiempo</th><th>Imagen / Planos</th><th>Audio / Voz en off</th><th>Texto en pantalla</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>0:00 - 0:08</td><td>Estudiante mirando a cámara en la entrada. Cortes rápidos de aulas, patio y risas.</td><td>Estudiante: «¿Buscas un lugar donde aprender sea solo el principio? El próximo curso puede empezar aquí.»</td><td>¿Listo para tu próxima etapa?</td></tr>
+        <tr><td>0:08 - 0:22</td><td>Experimento en laboratorio, clase de robótica, debate en el aula, taller artístico y docentes ayudando.</td><td>Voz en off: «En el [Nombre del Instituto] creemos en una educación activa, cercana y preparada para el futuro. Aquí no solo estudias: investigas, creas, trabajas en equipo y descubres hasta dónde puedes llegar.»</td><td>Aprender haciendo - Acompañamiento cercano</td></tr>
+        <tr><td>0:22 - 0:35</td><td>Biblioteca, pistas deportivas, aula de idiomas y alumnos conversando en el patio.</td><td>Voz en off: «Contamos con [ESO / Bachillerato / FP / sección bilingüe], instalaciones renovadas y, sobre todo, un equipo docente que te acompaña en cada paso.»</td><td>[Tu oferta educativa] - [Punto fuerte del centro]</td></tr>
+        <tr><td>0:35 - 0:46</td><td>Tres cortes breves a cámara de varios alumnos y un profesor en distintos espacios.</td><td>Alumno 1: «Lo mejor es el ambiente.» / Alumna 2: «Aquí siempre te escuchan y te ayudan a mejorar.» / Profesor/a: «Queremos que cada estudiante encuentre su propio camino.»</td><td>Una comunidad que impulsa tu futuro</td></tr>
+        <tr><td>0:46 - 0:55</td><td>Plano abierto del edificio o patio con alumnos saludando.</td><td>Voz en off: «No dejes que te lo cuenten: ven a conocernos en nuestras Jornadas de Puertas Abiertas. Recorre el centro, resuelve tus dudas y siente cómo es formar parte de [Nombre del Instituto].»</td><td>Jornadas de Puertas Abiertas [Día y hora]</td></tr>
+        <tr><td>0:55 - 1:00</td><td>Cierre gráfico con logotipo, dirección, web y código QR.</td><td>Voz en off: «Te esperamos el [fecha]. ¡Reserva tu plaza!»</td><td>[Logo] [Fecha y hora] [Web / Teléfono]</td></tr>
+      </tbody>
+    </table>
+    <p>Al final añade tres consejos generales sobre subtítulos, formato 9:16 o 16:9 y cambios de plano cada 2 o 3 segundos.</p>
+  </details>
 
-      <details>
-        <summary>Respuesta 2 · Prompt estructurado R-T-F (ChatGPT)</summary>
-        <div class="response-body">
-          <ul>
-            <li><strong>Formato:</strong> Vertical <code>9:16</code> (Reels y TikTok). · <strong>Duración exacta:</strong> 60 segundos.</li>
-            <li><strong>Equipo:</strong> 2 alumnos (Alumno 1: presentador/a; Alumno 2: cámara) y 1 teléfono móvil.</li>
-            <li><strong>Extensión declarada del texto hablado:</strong> 132 palabras.</li>
-          </ul>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Tiempo (s)</th><th>Plano / Acción en cámara</th><th>Voz en off o diálogo</th><th>Texto en pantalla / Audio</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>00 – 05</td><td>Plano medio corto (9:16), exterior frente a la entrada. Alumno 2 graba a pulso; Alumno 1 señala el edificio.</td><td><em>(A cámara)</em> «¿Estás pensando en estudiar Formación Profesional y no sabes por dónde empezar?»</td><td><strong>Texto:</strong> ¿Pensando en estudiar FP? 👇<br><strong>Audio:</strong> Lo-fi / pop suave sin copyright (-20 dB).</td></tr>
-                <tr><td>05 – 14</td><td>Plano medio en movimiento entrando por la puerta principal.</td><td><em>(A cámara)</em> «¡Atención! Del 15 al 28 de enero llegan las Jornadas de Puertas Abiertas de FP al IES Calderón de la Barca.»</td><td><strong>Texto:</strong> PUERTAS ABIERTAS FP · 15–28 de enero · IES Calderón de la Barca.<br><strong>Audio:</strong> Efecto <em>whoosh</em> suave.</td></tr>
-                <tr><td>14 – 24</td><td>3 planos rápidos (~3 s) sin actores extra: manos en teclado/herramienta, aula técnica iluminada, equipo de prácticas.</td><td><em>(Voz en off)</em> «Si buscas una formación práctica, actual y conectada con el mundo laboral, este es el momento perfecto para conocernos por dentro.»</td><td><strong>Texto:</strong> Formación práctica y actual.<br><strong>Audio:</strong> Sube ligeramente la base sin tapar la voz.</td></tr>
-                <tr><td>24 – 34</td><td>Transición tapando la lente con la mano hacia taller/laboratorio; paneo vertical suave.</td><td><em>(Voz en off)</em> «Aquí podrás recorrer nuestros talleres, aulas técnicas y laboratorios, y descubrir nuestra oferta de Grado Medio y Grado Superior.»</td><td><strong>Texto:</strong> Talleres y aulas técnicas · ✅ Grado Medio · ✅ Grado Superior.</td></tr>
-                <tr><td>34 – 44</td><td>Plano medio junto a ventana (luz natural) y plano detalle de folleto/cartel.</td><td><em>(A cámara)</em> «Además, resolverás todas tus dudas sobre módulos, prácticas en empresas y salidas profesionales hablando directamente con quienes viven el instituto cada día.»</td><td><strong>Texto:</strong> Módulos · Empresas · Salidas.<br><strong>Audio:</strong> Voz clara en primer plano.</td></tr>
-                <tr><td>44 – 52</td><td>Travelling hacia atrás en pasillo o patio con gesto de invitación.</td><td><em>(A cámara)</em> «No te quedes solo con lo que te cuentan: ven, pregunta, recorre los pasillos e imagina aquí tu futuro.»</td><td><strong>Texto:</strong> Ven y conoce tu futuro 🚀<br><strong>Audio:</strong> Pequeño crescendo musical.</td></tr>
-                <tr><td>52 – 60</td><td>Plano fijo (móvil en trípode o libros). Aparecen los dos alumnos saludando.</td><td><em>(Ambos / Alumno 1)</em> «Recuerda: del 15 al 28 de enero. Tienes toda la información en iescalderon.es. ¡Te esperamos en el Calderón!»</td><td><strong>Texto:</strong> Puertas Abiertas FP · 15 al 28 de enero · https://www.iescalderon.es/<br><strong>Audio:</strong> Fade out al segundo 60.</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p><strong>Material necesario:</strong> 1 móvil (9:16, 1080p), auriculares con micrófono, soporte estable (trípode o libros), app gratuita de edición (CapCut, Edits o InShot) y luz natural.</p>
-          <p><strong>Bancos de música recomendados:</strong> Biblioteca de audio de YouTube (licencia gratuita / CC BY 4.0) y Pixabay Music (<em>Pixabay Content License</em>, gratuita sin atribución obligatoria).</p>
-        </div>
-      </details>
+  <details>
+    <summary>Respuesta 2: Prompt estructurado en ChatGPT</summary>
+    <p>Ficha indicada por el modelo: formato vertical 9:16, duración 60 s, equipo de 2 alumnos con 1 móvil y extensión declarada de 132 palabras.</p>
+    <table>
+      <thead>
+        <tr><th>Tiempo (s)</th><th>Plano / Acción en cámara</th><th>Voz en off o diálogo</th><th>Texto en pantalla / Audio</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>00 - 05</td><td>Plano medio corto exterior en la entrada. Alumno 2 graba y Alumno 1 señala el edificio.</td><td>(A cámara) «¿Estás pensando en estudiar Formación Profesional y no sabes por dónde empezar?»</td><td>Texto: ¿Pensando en estudiar FP? / Audio: base suave sin copyright (-20 dB).</td></tr>
+        <tr><td>05 - 14</td><td>Alumno 1 entra por la puerta principal mientras Alumno 2 retrocede grabando en vertical.</td><td>(A cámara) «¡Atención! Del 15 al 28 de enero llegan las Jornadas de Puertas Abiertas de FP al IES Calderón de la Barca.»</td><td>Texto: PUERTAS ABIERTAS FP 15-28 de enero - IES Calderón de la Barca.</td></tr>
+        <tr><td>14 - 24</td><td>Tres planos cortos sin extras: manos de Alumno 1 en teclado, aula técnica con luz natural y detalle de equipos.</td><td>(Voz en off) «Si buscas una formación práctica, actual y conectada con el mundo laboral, este es el momento perfecto para conocernos por dentro.»</td><td>Texto: Formación práctica y actual.</td></tr>
+        <tr><td>24 - 34</td><td>Transición tapando la lente con la mano para pasar a un taller o laboratorio; paneo suave.</td><td>(Voz en off) «Aquí podrás recorrer nuestros talleres, aulas técnicas y laboratorios, y descubrir nuestra oferta de Grado Medio y Grado Superior.»</td><td>Texto: Talleres y aulas técnicas - Grado Medio y Grado Superior.</td></tr>
+        <tr><td>34 - 44</td><td>Plano medio junto a ventana en pasillo o aula vacía y plano detalle de un cartel del centro.</td><td>(A cámara) «Además, resolverás todas tus dudas sobre módulos, prácticas en empresas y salidas profesionales hablando directamente con quienes viven el instituto cada día.»</td><td>Texto: Módulos - Empresas - Salidas.</td></tr>
+        <tr><td>44 - 52</td><td>Alumno 1 camina por el pasillo invitando a venir con un gesto hacia cámara.</td><td>(A cámara) «No te quedes solo con lo que te cuentan: ven, pregunta, recorre los pasillos e imagina aquí tu futuro.»</td><td>Texto: Ven y conoce tu futuro.</td></tr>
+        <tr><td>52 - 60</td><td>Móvil apoyado en trípode o libros para que salgan los dos alumnos juntos saludando.</td><td>(A cámara) «Recuerda: del 15 al 28 de enero. Tienes toda la información en iescalderon.es. ¡Te esperamos en el Calderón!»</td><td>Texto: 15 al 28 de enero - https://www.iescalderon.es/</td></tr>
+      </tbody>
+    </table>
+    <p>Material listado: 1 móvil, auriculares con micro, trípode básico o pila de libros, app gratuita (CapCut, Edits o InShot) y luz natural. Bancos de música recomendados: YouTube Audio Library (licencia propia gratuita y pistas CC BY 4.0) y Pixabay Music (Pixabay Content License).</p>
+  </details>
 
-      <details>
-        <summary>Respuesta 3 · Meta-prompt ejecutado en ChatGPT (Asistente 1)</summary>
-        <div class="response-body">
-          <p><strong>Resumen:</strong> 12 bloques que suman 60 segundos exactos en vertical 9:16. Extensión declarada por el modelo: <em>«unas 130–140 palabras»</em>.</p>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Tiempo</th><th>Plano y acción</th><th>Diálogo</th><th>Texto en pantalla</th><th>Audio / Música</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>0:00–0:04</td><td>Primer plano de Alumno 1 mirando a cámara en aula de informática.</td><td><strong>Alumno 1:</strong> «¿Te gusta la informática? ¡Pues esto te interesa!»</td><td>¿TE GUSTA LA INFORMÁTICA? 💻</td><td>Electrónica suave. Entrada con energía.</td></tr>
-                <tr><td>0:04–0:09</td><td>Alumno 2 caminando por el aula señalando ordenadores.</td><td><strong>Alumno 2:</strong> «En el IES Calderón de la Barca puedes convertir esa afición en tu futuro.»</td><td>IES CALDERÓN DE LA BARCA</td><td>Música a volumen bajo.</td></tr>
-                <tr><td>0:09–0:15</td><td>Plano general del aula con muchos ordenadores.</td><td><strong>Alumno 1:</strong> «Si quieres empezar, tenemos SMR, el Grado Medio de Sistemas Microinformáticos y Redes.»</td><td>SMR · GRADO MEDIO</td><td>Pequeño cambio de ritmo.</td></tr>
-                <tr><td>0:15–0:21</td><td>Primeros planos de pantallas, teclados y alumnos utilizando equipos.</td><td><strong>Alumno 2:</strong> «Aprenderás informática desde la práctica, trabajando con equipos y resolviendo problemas reales.»</td><td>APRENDE HACIENDO</td><td>Electrónica tranquila.</td></tr>
-                <tr><td>0:21–0:27</td><td>Alumno 1 en otra zona del aula junto a ordenadores.</td><td><strong>Alumno 1:</strong> «Y si quieres seguir avanzando, puedes estudiar ASIR, el Grado Superior de Administración de Sistemas Informáticos en Red.»</td><td>ASIR · GRADO SUPERIOR</td><td>Música de fondo estable.</td></tr>
-                <tr><td>0:27–0:33</td><td>Entrada al aula especial mostrando equipos más potentes.</td><td><strong>Alumno 2:</strong> «¡Mira esta aula! Aquí tenemos ordenadores especialmente potentes para trabajar con proyectos más avanzados.»</td><td>AULA DE EQUIPOS POTENTES 🚀</td><td>Ligeramente más intensa.</td></tr>
-                <tr><td>0:33–0:39</td><td>Primer plano de Alumno 1 y pequeño paneo.</td><td><strong>Alumno 1:</strong> «Además, las prácticas en empresas están aseguradas, para que puedas acercarte al mundo laboral.»</td><td>PRÁCTICAS ASEGURADAS EN EMPRESAS</td><td>Voz clara, música baja.</td></tr>
-                <tr><td>0:39–0:45</td><td>Alumno 2 frente a un ordenador mirando a cámara.</td><td><strong>Alumno 2:</strong> «Y también puedes vivir una experiencia Erasmus+, estudiando o formándote en el extranjero.»</td><td>¡ERASMUS+ EN EL EXTRANJERO! 🌍</td><td>Música más inspiradora.</td></tr>
-                <tr><td>0:45–0:50</td><td>Los dos alumnos juntos mirando a cámara.</td><td><strong>Alumno 1:</strong> «Así que, si te interesa la tecnología, ven a conocernos.»</td><td>¡VEN A CONOCERNOS!</td><td>Música sube ligeramente.</td></tr>
-                <tr><td>0:50–0:55</td><td>Alumno 2 señala el rótulo del horario.</td><td><strong>Alumno 2:</strong> «Te esperamos de lunes a viernes, por la tarde, de tres y media a nueve.»</td><td>LUNES A VIERNES · 15:30–21:00</td><td>Música baja para destacar horario.</td></tr>
-                <tr><td>0:55–0:58</td><td>Ambos alumnos delante de los ordenadores.</td><td><strong>Alumno 1:</strong> «Del [FECHAS EXACTAS], en [DIRECCIÓN/LOCALIDAD].»</td><td>[FECHAS EXACTAS] · [DIRECCIÓN/LOCALIDAD]</td><td>Música suave.</td></tr>
-                <tr><td>0:58–1:00</td><td>Ambos saludan a cámara; cierre con cartel de FP.</td><td><strong>Alumno 2:</strong> «¡Te esperamos! ¡Infórmate en [ENLACE EN BIO / WEB]!»</td><td>IES CALDERÓN DE LA BARCA · [ENLACE EN BIO / WEB]</td><td>Cierre musical breve.</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p><strong>Extras incluidos:</strong> Distribución en 3 localizaciones, 3 estilos musicales (<em>Technology corporate upbeat</em>, <em>Chill electronic background</em>, <em>Inspiring futuristic electronic</em>) en Pixabay, YouTube Audio Library y CapCut, 5 consejos de rodaje, copy para redes con 8 hashtags y checklist de 10 puntos.</p>
-        </div>
-      </details>
+  <details>
+    <summary>Respuesta 3: Meta-prompt ejecutado en ChatGPT</summary>
+    <p>Divide el minuto en 12 bloques cortos y declara «unas 130-140 palabras»:</p>
+    <table>
+      <thead>
+        <tr><th>Tiempo</th><th>Plano y acción</th><th>Diálogo</th><th>Texto en pantalla</th><th>Audio / Música</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>0:00-0:04</td><td>Primer plano de Alumno 1 en aula de informática.</td><td>Alumno 1: «¿Te gusta la informática? ¡Pues esto te interesa!»</td><td>¿TE GUSTA LA INFORMÁTICA?</td><td>Electrónica suave.</td></tr>
+        <tr><td>0:04-0:09</td><td>Alumno 2 camina por el aula y señala los ordenadores.</td><td>Alumno 2: «En el IES Calderón de la Barca puedes convertir esa afición en tu futuro.»</td><td>IES CALDERÓN DE LA BARCA</td><td>Volumen bajo.</td></tr>
+        <tr><td>0:09-0:15</td><td>Plano general del aula con muchos ordenadores.</td><td>Alumno 1: «Si quieres empezar, tenemos SMR, el Grado Medio de Sistemas Microinformáticos y Redes.»</td><td>SMR - GRADO MEDIO</td><td>Cambio de ritmo.</td></tr>
+        <tr><td>0:15-0:21</td><td>Primeros planos de pantallas, teclados y alumnos utilizando los equipos.</td><td>Alumno 2: «Aprenderás informática desde la práctica, trabajando con equipos y resolviendo problemas reales.»</td><td>APRENDE HACIENDO</td><td>Electrónica tranquila.</td></tr>
+        <tr><td>0:21-0:27</td><td>Alumno 1 en otra zona del aula junto a los puestos.</td><td>Alumno 1: «Y si quieres seguir avanzando, puedes estudiar ASIR, el Grado Superior de Administración de Sistemas Informáticos en Red.»</td><td>ASIR - GRADO SUPERIOR</td><td>Fondo estable.</td></tr>
+        <tr><td>0:27-0:33</td><td>Entrada al aula especial mostrando los equipos más potentes.</td><td>Alumno 2: «¡Mira esta aula! Aquí tenemos ordenadores especialmente potentes para trabajar con proyectos más avanzados.»</td><td>AULA DE EQUIPOS POTENTES</td><td>Un poco más intensa.</td></tr>
+        <tr><td>0:33-0:39</td><td>Primer plano de Alumno 1 y paneo por los ordenadores.</td><td>Alumno 1: «Además, las prácticas en empresas están aseguradas, para que puedas acercarte al mundo laboral.»</td><td>PRÁCTICAS ASEGURADAS EN EMPRESAS</td><td>Música baja.</td></tr>
+        <tr><td>0:39-0:45</td><td>Alumno 2 frente a un ordenador mirando a cámara.</td><td>Alumno 2: «Y también puedes vivir una experiencia Erasmus+, estudiando o formándote en el extranjero.»</td><td>ERASMUS+ EN EL EXTRANJERO</td><td>Tono inspirador.</td></tr>
+        <tr><td>0:45-0:50</td><td>Los dos alumnos juntos en el aula mirando a cámara.</td><td>Alumno 1: «Así que, si te interesa la tecnología, ven a conocernos.»</td><td>VEN A CONOCERNOS</td><td>Sube un poco.</td></tr>
+        <tr><td>0:50-0:55</td><td>Alumno 2 señala el rótulo del horario.</td><td>Alumno 2: «Te esperamos de lunes a viernes, por la tarde, de tres y media a nueve.»</td><td>LUNES A VIERNES 15:30-21:00</td><td>Música baja.</td></tr>
+        <tr><td>0:55-0:58</td><td>Ambos delante de los ordenadores.</td><td>Alumno 1: «Del [FECHAS EXACTAS], en [DIRECCIÓN/LOCALIDAD].»</td><td>[FECHAS EXACTAS] - [DIRECCIÓN/LOCALIDAD]</td><td>Fondo suave.</td></tr>
+        <tr><td>0:58-1:00</td><td>Ambos saludan a cámara y cierre con cartel.</td><td>Alumno 2: «¡Te esperamos! ¡Infórmate en [ENLACE EN BIO / WEB]!»</td><td>IES CALDERÓN DE LA BARCA - [ENLACE EN BIO / WEB]</td><td>Cierre breve.</td></tr>
+      </tbody>
+    </table>
+    <p>Incluye además la agrupación de tomas en 3 localizaciones, palabras clave para buscar música libre en Pixabay, YouTube Audio Library y CapCut, 5 consejos de grabación con móvil, texto para la publicación con 8 hashtags y una lista de comprobación final.</p>
+  </details>
 
-      <details open>
-        <summary>Respuesta 4 · Meta-prompt ejecutado en Gemini (Asistente 2)</summary>
-        <div class="response-body">
-          <p><strong>Resumen:</strong> 6 bloques amplios que suman 60 segundos exactos en vertical 9:16. Extensión declarada por el modelo: <em>«unas 142 palabras habladas en total, a un ritmo cómodo y natural de unas 2,3 palabras por segundo»</em>.</p>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Tiempo</th><th>Plano y acción</th><th>Diálogo</th><th>Texto en pantalla</th><th>Audio / Música</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>0:00–0:04 (4 s)</td><td>Plano medio (Alumno 1) caminando hacia el aula de informática mirando a cámara.</td><td><strong>Alumno 1:</strong> Si te mola la informática pero no quieres pasarte años solo leyendo apuntes…</td><td>¿Te mola la informática?</td><td>Base suave al 35%; entra firme.</td></tr>
-                <tr><td>0:04–0:14 (10 s)</td><td>Plano medio (Alumno 2) dentro del aula con ordenadores encendidos; Alumno 1 señala equipos.</td><td><strong>Alumno 2:</strong> Tienes que ver la FP del Calderón de la Barca. Empezamos por <strong>SMR</strong>, Grado Medio: montas equipos, configuras redes y resuelves averías reales desde el primer día.</td><td><strong>SMR · Grado Medio</strong><br>Equipos, redes y práctica real</td><td>Base constante al 25%; voz clara.</td></tr>
-                <tr><td>0:14–0:25 (11 s)</td><td>Plano en movimiento avanzando por el aula equipada mostrando pantallas con terminales y redes.</td><td><strong>Alumno 1:</strong> Y si buscas subir de nivel, <strong>ASIR</strong>, Grado Superior: administras sistemas y redes más grandes, con más autonomía y un enfoque muy práctico.</td><td><strong>ASIR · Grado Superior</strong><br>Sistemas y redes a otro nivel</td><td>Base suave al 25%; corte limpio.</td></tr>
-                <tr><td>0:25–0:36 (11 s)</td><td>Cambio a aula especial con ordenadores muy potentes; Alumno 2 probando un equipo y girando a cámara.</td><td><strong>Alumno 2:</strong> Aquí no todo es lo de siempre: también tenemos este aula con equipos súper potentes para trabajar sin que nada se quede corto.</td><td>Aula con equipos súper potentes</td><td>Pequeño acento rítmico; volumen al 25%.</td></tr>
-                <tr><td>0:36–0:47 (11 s)</td><td>Plano compartido (Alumnos 1 y 2) juntos en el aula potente hablando alternados.</td><td><strong>Alumno 1:</strong> Además, sales con prácticas aseguradas en empresas.<br><strong>Alumno 2:</strong> Y si te apetece vivir la experiencia, opción de <strong>Erasmus+</strong> en el extranjero.</td><td>Prácticas aseguradas en empresas · Opción <strong>Erasmus+</strong></td><td>Base cálida al 25%; sin pisarse.</td></tr>
-                <tr><td>0:47–1:00 (13 s)</td><td>Plano medio amable (Ambos) mirando a cámara en el aula con gesto de invitación.</td><td><strong>Alumno 1:</strong> Ven a las Jornadas de Puertas Abiertas, de lunes a viernes de <strong>15:30 a 21:00</strong>.<br><strong>Alumno 2:</strong> Te enseñamos las aulas y resolvemos tus dudas. ¡Te esperamos!</td><td>Puertas Abiertas FP · L-V 15:30–21:00 · [FECHAS EXACTAS] · [DIRECCIÓN/LOCALIDAD] · [ENLACE EN BIO / WEB]</td><td>Música al 25% y cierre suave de 1 s al final.</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p><strong>Extras incluidos:</strong> 3 búsquedas de música sin copyright (<code>upbeat lo-fi chill beat no copyright</code>, <code>clean modern acoustic indie background</code>, <code>soft positive synth groove instrumental</code>), 5 consejos prácticos de rodaje con móvil y copy corto para redes con 8 hashtags.</p>
-        </div>
-      </details>
-    </section>
+  <details open>
+    <summary>Respuesta 4: Meta-prompt ejecutado en Gemini</summary>
+    <p>Reparte el minuto en 6 bloques más amplios y declara «unas 142 palabras habladas en total, a unas 2,3 palabras por segundo»:</p>
+    <table>
+      <thead>
+        <tr><th>Tiempo</th><th>Plano y acción</th><th>Diálogo</th><th>Texto en pantalla</th><th>Audio / Música</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>0:00-0:04 (4 s)</td><td>Plano medio de Alumno 1 caminando por el pasillo hacia un aula de informática mirando a cámara.</td><td>Alumno 1: Si te mola la informática pero no quieres pasarte años solo leyendo apuntes...</td><td>¿Te mola la informática?</td><td>Base suave al 35%.</td></tr>
+        <tr><td>0:04-0:14 (10 s)</td><td>Plano medio de Alumno 2 dentro del aula con filas de ordenadores encendidos; Alumno 1 señala equipos.</td><td>Alumno 2: Tienes que ver la FP del Calderón de la Barca. Empezamos por SMR, Grado Medio: montas equipos, configuras redes y resuelves averías reales desde el primer día.</td><td>SMR - Grado Medio: Equipos, redes y práctica real</td><td>Base al 25%.</td></tr>
+        <tr><td>0:14-0:25 (11 s)</td><td>Plano en movimiento avanzando por el aula mostrando pantallas con terminales o redes.</td><td>Alumno 1: Y si buscas subir de nivel, ASIR, Grado Superior: administras sistemas y redes más grandes, con más autonomía y un enfoque muy práctico.</td><td>ASIR - Grado Superior: Sistemas y redes a otro nivel</td><td>Base al 25%.</td></tr>
+        <tr><td>0:25-0:36 (11 s)</td><td>Cambio al aula especial con ordenadores muy potentes; Alumno 2 prueba un equipo y gira a cámara.</td><td>Alumno 2: Aquí no todo es lo de siempre: también tenemos este aula con equipos súper potentes para trabajar sin que nada se quede corto.</td><td>Aula con equipos súper potentes</td><td>Acento rítmico suave al 25%.</td></tr>
+        <tr><td>0:36-0:47 (11 s)</td><td>Plano compartido de Alumnos 1 y 2 juntos en el aula potente hablando alternados.</td><td>Alumno 1: Además, sales con prácticas aseguradas en empresas. Alumno 2: Y si te apetece vivir la experiencia, opción de Erasmus+ en el extranjero.</td><td>Prácticas aseguradas en empresas / Opción Erasmus+</td><td>Base al 25%, voces claras.</td></tr>
+        <tr><td>0:47-1:00 (13 s)</td><td>Plano medio de ambos mirando a cámara invitando a venir.</td><td>Alumno 1: Ven a las Jornadas de Puertas Abiertas, de lunes a viernes de 15:30 a 21:00. Alumno 2: Te enseñamos las aulas y resolvemos tus dudas. ¡Te esperamos!</td><td>Puertas Abiertas FP L-V 15:30-21:00 [FECHAS EXACTAS] [DIRECCIÓN/LOCALIDAD] [ENLACE EN BIO / WEB]</td><td>Música al 25% y cierre de 1 s.</td></tr>
+      </tbody>
+    </table>
+    <p>Añade también 3 búsquedas concretas de música sin copyright (upbeat lo-fi chill beat no copyright, clean modern acoustic indie background y soft positive synth groove instrumental), 5 consejos para grabar audio, luz y estabilidad con un móvil entre dos compañeros, y el texto para redes con 8 hashtags.</p>
+  </details>
 
-    <!-- 3. RÚBRICA -->
-    <section id="rubrica">
-      <h2>3. Rúbrica y tabla de puntuaciones</h2>
-      <p>Evaluamos las cuatro respuestas de <strong>1 a 5</strong> según cuatro criterios diseñados para nuestro escenario del Grupo 4:</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Respuesta</th>
-              <th class="num">Adaptado a nuestro centro</th>
-              <th class="num">Cumple restricciones (2 alumnos, móvil, sin copyright)</th>
-              <th class="num">Formato claro y grabable</th>
-              <th class="num">Duración y cifras coherentes (60 s)</th>
-              <th class="num">Total (/20)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Prompt débil (ChatGPT)</strong></td>
-              <td class="num">1</td>
-              <td class="num">1</td>
-              <td class="num">3</td>
-              <td class="num">2</td>
-              <td class="num">7</td>
-            </tr>
-            <tr>
-              <td><strong>Prompt estructurado (ChatGPT)</strong></td>
-              <td class="num">4</td>
-              <td class="num">5</td>
-              <td class="num">5</td>
-              <td class="num">5</td>
-              <td class="num">19</td>
-            </tr>
-            <tr>
-              <td><strong>Meta-prompt (ChatGPT)</strong></td>
-              <td class="num">5</td>
-              <td class="num">4</td>
-              <td class="num">5</td>
-              <td class="num">3</td>
-              <td class="num">17</td>
-            </tr>
-            <tr>
-              <td><strong>Meta-prompt (Gemini)</strong></td>
-              <td class="num">5</td>
-              <td class="num">5</td>
-              <td class="num">5</td>
-              <td class="num">4</td>
-              <td class="num">19</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+  <h2 id="ap3">3. Rúbrica y tabla de puntuaciones</h2>
+  <p>Valoramos cada respuesta del 1 al 5 usando cuatro criterios pensados para este trabajo:</p>
 
-    <!-- 4. VERIFICACIÓN -->
-    <section id="verificacion">
-      <h2>4. Verificación de tres afirmaciones concretas</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Respuesta</th>
+        <th class="centrado">Datos reales del centro</th>
+        <th class="centrado">Cumple restricciones (2 alumnos, móvil, música libre)</th>
+        <th class="centrado">Formato claro para grabar</th>
+        <th class="centrado">Tiempo y cuentas coherentes</th>
+        <th class="centrado">Total (sobre 20)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Prompt débil (ChatGPT)</td>
+        <td class="centrado">1</td>
+        <td class="centrado">1</td>
+        <td class="centrado">3</td>
+        <td class="centrado">2</td>
+        <td class="centrado">7</td>
+      </tr>
+      <tr>
+        <td>Prompt estructurado (ChatGPT)</td>
+        <td class="centrado">4</td>
+        <td class="centrado">5</td>
+        <td class="centrado">5</td>
+        <td class="centrado">5</td>
+        <td class="centrado">19</td>
+      </tr>
+      <tr>
+        <td>Meta-prompt (ChatGPT)</td>
+        <td class="centrado">5</td>
+        <td class="centrado">4</td>
+        <td class="centrado">5</td>
+        <td class="centrado">3</td>
+        <td class="centrado">17</td>
+      </tr>
+      <tr>
+        <td>Meta-prompt (Gemini)</td>
+        <td class="centrado">5</td>
+        <td class="centrado">5</td>
+        <td class="centrado">5</td>
+        <td class="centrado">4</td>
+        <td class="centrado">19</td>
+      </tr>
+    </tbody>
+  </table>
 
-      <div class="verify-card">
-        <h3>1. Licencia de música sin derechos de autor en Pixabay Music <span class="badge badge-warn">Correcto con matiz</span></h3>
-        <p><strong>Afirmación de las IAs:</strong> ChatGPT y Gemini recomiendan Pixabay Music como banco gratuito sin copyright, sin atribución obligatoria y apto para redes sociales.</p>
-        <p><strong>Comprobación (fuente externa):</strong> En la licencia oficial de Pixabay (<a href="https://pixabay.com/service/license-summary/" target="_blank" rel="noopener">Pixabay Content License</a>) se confirma que el uso gratuito en vídeos para redes sociales sin atribución está permitido, pero advierte de que algunos creadores registran pistas en <em>YouTube Content ID</em>, por lo que puede ser necesario descargar el certificado de licencia para evitar reclamaciones automáticas.</p>
-      </div>
+  <p>Motivo de las notas: el prompt débil no sirve para grabar directamente porque deja corchetes vacíos, mete profesores y varios alumnos en pantalla y no indica de dónde sacar música sin derechos. El estructurado cumple todo lo pedido, aunque aún habla de FP en general sin nombrar los ciclos de informática. Con el meta-prompt ya aparecen SMR, ASIR, horario y Erasmus+, pero ChatGPT falla en el bloque 0:15-0:21 pidiendo planos de otros alumnos usando ordenadores y aprieta una frase entera en solo dos segundos al final (0:58-1:00). Gemini evita meter gente extra y reparte mejor los tiempos, aunque se equivoca al decir cuántas palabras tiene su propio texto.</p>
 
-      <div class="verify-card">
-        <h3>2. Oferta oficial de SMR y ASIR en el IES Calderón de la Barca <span class="badge badge-ok">Correcto</span></h3>
-        <p><strong>Afirmación de las IAs:</strong> Ambos meta-prompts promocionan los ciclos de Grado Medio <strong>SMR</strong> (Sistemas Microinformáticos y Redes) y Grado Superior <strong>ASIR</strong> (Administración de Sistemas Informáticos en Red) en el IES Calderón de la Barca.</p>
-        <p><strong>Comprobación (fuente externa):</strong> Verificado en la web oficial del instituto (<a href="https://www.iescalderon.es/" target="_blank" rel="noopener">https://www.iescalderon.es/</a>), donde constan oficialmente ambos ciclos de la familia profesional de Informática.</p>
-      </div>
+  <h2 id="ap4">4. Verificación de datos y prueba del cronómetro</h2>
 
-      <div class="verify-card">
-        <h3>3. Recuento de palabras declarado por las IAs frente al conteo real <span class="badge badge-bad">Inexacto en los meta-prompts</span></h3>
-        <p><strong>Comprobación directa contando palabra por palabra cada guion:</strong></p>
-        <ul>
-          <li><strong>Prompt estructurado (ChatGPT):</strong> declaró 132 palabras → cuenta real: <strong>132 palabras exactas</strong> <span class="badge badge-ok">Correcto</span>.</li>
-          <li><strong>Meta-prompt (ChatGPT):</strong> declaró «unas 130–140 palabras» → cuenta real: <strong>145 palabras</strong> (cerca de 150 al sustituir los corchetes) y mete una frase entera en los últimos 2 segundos (<code>0:58–1:00</code>) <span class="badge badge-bad">Incorrecto</span>.</li>
-          <li><strong>Meta-prompt (Gemini):</strong> declaró «unas 142 palabras (2,3 palabras/s)» → cuenta real: <strong>131 palabras</strong> (2,18 palabras/s) <span class="badge badge-warn">Inexacto en el recuento</span>, aunque más cómodo para 60 s.</li>
-        </ul>
-      </div>
-    </section>
+  <h3>4.1. Tres afirmaciones comprobadas</h3>
+  <ul>
+    <li>
+      Licencia de Pixabay Music: tanto ChatGPT como Gemini dicen que las pistas de Pixabay Music se pueden usar gratis en redes sociales sin derechos de autor ni atribución obligatoria. Lo comprobamos en el resumen oficial de licencia de Pixabay (<a href="https://pixabay.com/service/license-summary/" target="_blank" rel="noopener">https://pixabay.com/service/license-summary/</a>). Es cierto que permite uso gratuito comercial y no comercial sin citar al autor, pero avisa de que algunas canciones están registradas en sistemas automáticos como Content ID y conviene guardar el certificado de descarga por si salta un aviso.
+    </li>
+    <li>
+      Ciclos SMR y ASIR en el instituto: los dos guiones del meta-prompt anuncian el Grado Medio SMR (Sistemas Microinformáticos y Redes) y el Grado Superior ASIR (Administración de Sistemas Informáticos en Red) en el IES Calderón de la Barca. Comprobado en la web oficial del centro (<a href="https://www.iescalderon.es/" target="_blank" rel="noopener">https://www.iescalderon.es/</a>), donde aparecen ambos títulos dentro de la oferta de Formación Profesional de Informática.
+    </li>
+    <li>
+      Número de palabras que declara cada modelo: contamos a mano todas las palabras habladas de los tres últimos guiones. En el prompt estructurado, ChatGPT dijo 132 palabras y efectivamente tiene 132. En cambio, en el meta-prompt ChatGPT dijo «entre 130 y 140 palabras» cuando en realidad tiene 145 (casi 150 al rellenar las fechas y localidad), y Gemini afirmó que su guion tenía «unas 142 palabras» cuando al contarlo salen 131 palabras.
+    </li>
+  </ul>
 
-    <!-- 5. COMPROBACIÓN DEL GRUPO 4 -->
-    <section id="cronometro">
-      <h2>5. Comprobación especial del Grupo 4 (Cronómetro)</h2>
-      <div class="timer-box">
-        <div class="timer-big">58 s</div>
-        <div>
-          <p style="margin-bottom: 0.4rem;"><strong>Resultado de la lectura en voz alta (guion del Meta-prompt de Gemini):</strong></p>
-          <p style="margin-bottom: 0;">Realizamos la prueba real leyendo en voz alta el diálogo completo de Gemini con el cronómetro del móvil a un ritmo pausado y natural. La lectura duró <strong>58 segundos</strong>, encajando dentro de los 60 segundos exigidos con un pequeño cierre musical al final.</p>
-        </div>
-      </div>
-    </section>
+  <h3>4.2. Comprobación especial del Grupo 4 (cronómetro)</h3>
+  <p>
+    Cogimos el diálogo completo del guion de Gemini y lo leímos en voz alta entre dos compañeros a ritmo normal, haciendo las pequeñas pausas entre un plano y otro mientras medíamos con el cronómetro del móvil. Tardamos 58 segundos exactos. Por tanto, sí cabe de verdad en un vídeo de 60 segundos y deja un par de segundos al final para cerrar con la música y el cartel.
+  </p>
 
-    <!-- 6. CONCLUSIÓN -->
-    <section id="conclusion">
-      <h2>6. Conclusión</h2>
-      <div class="conclusion-box"><p style="margin-bottom: 0;">Los datos de nuestra rúbrica muestran que añadir contexto real y restricciones claras supuso la mayor mejora, elevando la nota de <strong>7/20 a 19/20</strong>. El prompt inicial apenas ofrecía una plantilla genérica llena de huecos y escenas imposibles de rodar con dos alumnos y un móvil. Gracias a las preguntas del meta-prompt se incluyeron datos decisivos como los ciclos <strong>SMR</strong> y <strong>ASIR</strong>, el horario de tarde (<strong>15:30–21:00</strong>), el aula de ordenadores potentes, las prácticas en empresas y <strong>Erasmus+</strong>. Al probar ese mismo prompt en dos asistentes, <strong>Gemini (19/20)</strong> aventajó a <strong>ChatGPT (17/20)</strong> al no requerir extras y ajustarse a <strong>58 segundos reales</strong> en la prueba de cronómetro. Aun así, ambos erraron en su recuento de palabras, confirmando que todo resultado de IA debe verificarse.</p></div>
-    </section>
+  <h2 id="ap5">5. Conclusión</h2>
+  <p>Al comparar las cuatro pruebas en la tabla se ve que el cambio más grande ocurre entre el prompt débil (7 puntos) y el prompt estructurado (19 puntos). Con una sola frase el modelo no sabe nada del instituto, deja huecos vacíos y pide grabar escenas con profesores y varios alumnos que dos personas solas con un móvil no pueden hacer. Usar el meta-prompt sirvió para añadir detalles que al principio no habíamos puesto, como los ciclos SMR y ASIR, el horario de tarde de 15:30 a 21:00, el aula con equipos potentes, las prácticas y el programa Erasmus+. Entre los dos asistentes, Gemini (19 puntos) quedó por encima de ChatGPT (17 puntos) porque respetó mejor que solo hubiera dos alumnos y al leerlo con cronómetro duró 58 segundos. Aun así, los dos contaron mal sus palabras, así que siempre toca revisar los datos a mano.</p>
 
-    <!-- 7. DECLARACIÓN DE USO DE IA -->
-    <section id="uso-ia">
-      <h2>7. Declaración de uso de IA</h2>
-      <p style="margin-bottom: 0;">Utilizamos ChatGPT y Google Gemini para generar las respuestas evaluadas en esta práctica y un asistente de IA como apoyo para dar formato HTML a esta documentación. Todas las comprobaciones —conteo palabra a palabra de los guiones, revisión de la licencia de Pixabay y de la oferta de SMR/ASIR en la web oficial del instituto, medición con cronómetro (58 s) y eliminación de datos personales— fueron verificadas manualmente.</p>
-    </section>
-  </main>
+  <h2 id="ap6">6. Uso de IA</h2>
+  <p>
+    Para hacer la práctica hemos usado ChatGPT y Google Gemini en las pruebas de generación de prompts y guiones, y un asistente de programación para ayudarnos a montar el archivo HTML de esta página. Por nuestra parte hemos contado a mano las palabras de cada guion para detectar los fallos de recuento de los modelos, hemos comprobado los enlaces externos de Pixabay y del instituto, hemos hecho la prueba real de lectura con cronómetro (58 segundos) y hemos revisado que en la web pública no figuren nuestros nombres.
+  </p>
 
   <footer>
-    Práctica 13 · Grupo 4 · 2.º ASIR · IES Calderón de la Barca
+    Práctica 13 - Grupo 4 - 2.º ASIR - IES Calderón de la Barca
   </footer>
+
 </body>
 </html>
